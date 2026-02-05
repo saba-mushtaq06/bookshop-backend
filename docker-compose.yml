@@ -1,0 +1,17 @@
+version: '3'
+
+services:
+  django:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=bookshop.settings
+    command: sh -c "python manage.py runserver 0.0.0.0:8000 & celery -A your_project_name worker --beat --loglevel=info"
+
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
